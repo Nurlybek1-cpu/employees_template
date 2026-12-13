@@ -20,6 +20,7 @@ class EmployeesAddForm extends Component {
     event.preventDefault();
 
     const { name, salary } = this.state;
+    if (!name || !salary) return;
     this.props.onAdd(name, Number(salary));
   };
 
