@@ -13,17 +13,16 @@ class EmployeesListItem extends Component {
     };
   }
 
-  promotion = (event) => {
-
+  promotion = () => {
     this.setState({
-        increase: !this.state.increase,
+      increase: !this.state.increase,
     });
   };
 
   onRise = () => {
     console.log("i am rising");
     this.setState({
-        rise: !this.state.rise,
+      rise: !this.state.rise,
     });
   };
 
@@ -35,22 +34,32 @@ class EmployeesListItem extends Component {
     }
 
     if (rise) {
-        classNames += " like";
+      classNames += " like";
     }
     return (
       <li className={classNames}>
-        <span className="list-group-item-label" onClick={this.onRise}>{name}</span>
+        <span className="list-group-item-label" onClick={this.onRise}>
+          {name}
+        </span>
         <input
           type="text"
           className="list-group-item-input"
           defaultValue={salary + "$"}
         />
         <div className="d-flex justify-content-center align-items-center">
-          <button onClick={this.promotion} type="button" className="btn-cookie btn-sm ">
+          <button
+            onClick={this.promotion}
+            type="button"
+            className="btn-cookie btn-sm "
+          >
             <i className="fas fa-cookie"></i>
           </button>
 
-          <button type="button" className="btn-trash btn-sm ">
+          <button
+            type="button"
+            className="btn-trash btn-sm "
+            onClick={this.props.onDelete}
+          >
             <i className="fas fa-trash"></i>
           </button>
           <i className="fas fa-star"></i>
